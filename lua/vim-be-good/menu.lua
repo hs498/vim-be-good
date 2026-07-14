@@ -43,10 +43,10 @@ function Menu:new(window, onResults)
         buffer = window.buffer,
         onResults = onResults,
 
-        -- easy
-        difficulty = types.difficulty[2],
+        -- tpope 
+        difficulty = types.difficulty[7],
 
-        -- relative
+        -- word 
         game = types.games[1],
     }
 

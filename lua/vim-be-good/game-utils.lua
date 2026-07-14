@@ -5,6 +5,7 @@ local difficultyToTime = {
     ["medium"] = 8000,
     ["hard"] = 6000,
     ["nightmare"] = 4000,
+    ["vhard"] = 3000,
     ["tpope"] = 2000,
 }
 

@@ -4,6 +4,7 @@ local difficulty = {
     "medium",
     "hard",
     "nightmare",
+    "vhard",
     "tpope",
 }
 
