@@ -9,6 +9,7 @@ local WhackAMoleRound = require("vim-be-good.games.whackamole");
 local Snake = require("vim-be-good.games.snake");
 local log = require("vim-be-good.log");
 local statistics = require("vim-be-good.statistics");
+local dbConnection = require("vim-be-good.dbConnection");
 
 Stats = statistics:new()
 
@@ -268,11 +269,16 @@ function GameRunner:renderEndGame()
     end
 
     self.ended = true
-
+    local score = sum / self.config.roundCount
     -- TODO: Make this a bit better especially with random.
     table.insert(lines, string.format("%d / %d completed successfully", self.results.successes, self.config.roundCount))
-    table.insert(lines, string.format("Average %.2f", sum / self.config.roundCount))
+    table.insert(lines, string.format("Average %.2f", score))
     table.insert(lines, string.format("Game Type %s", self.results.games[1]))
+
+    if not self.saved then
+    	dbConnection.saveScore(score, self.results.games[1])
+   	self.saved = true
+    end
 
     for idx = 1, 3 do
         table.insert(lines, "")
